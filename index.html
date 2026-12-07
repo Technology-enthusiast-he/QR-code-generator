@@ -161,6 +161,39 @@
         max-height: none !important;
         object-fit: contain !important;
     }
+
+    /* Responsive badge layout: center every row and cap each row at six badges. */
+    .matrixqr-badge-list {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: center;
+        gap: 1rem;
+    }
+    .matrixqr-badge-list > a {
+        flex: 0 0 calc((100% - 1rem) / 2);
+        min-width: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    .matrixqr-badge-list img {
+        display: block;
+        width: auto;
+        max-width: 100%;
+        max-height: 54px;
+        object-fit: contain;
+    }
+    @media (min-width: 640px) {
+        .matrixqr-badge-list > a {
+            flex-basis: calc((100% - 2rem) / 3);
+        }
+    }
+    @media (min-width: 768px) {
+        .matrixqr-badge-list > a {
+            flex-basis: calc((100% - 5rem) / 6);
+        }
+    }
     </style>
     </head>
 <body class="bg-slate-950 text-[#ffffff] min-h-screen flex flex-col justify-between antialiased">
@@ -1051,18 +1084,18 @@ This offline-first approach offers significant advantages beyond privacy. It pro
         </p>
 
         
-        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-4 items-center justify-items-center pt-2">
+        <div class="matrixqr-badge-list pt-2">
   <a href="https://www.producthunt.com/products/matrixqr?embed=true&utm_source=badge-featured&utm_medium=badge&utm_campaign=badge-matrixqr" target="_blank" rel="noopener noreferrer" class="hover:opacity-90 transition-opacity">
-    <img alt="MatrixQR privacy-first QR code generator featured on Product Hunt" src="badge/product-hunt-badge.svg" width="250" height="54" fetchpriority="high" class="h-[54px] w-auto block" />
+    <img alt="MatrixQR privacy-first QR code generator featured on Product Hunt" src="badge/product-hunt-badge.svg" width="250" height="54" fetchpriority="high" class="max-h-[54px] max-w-full w-auto block object-contain" />
   </a>
   <a href="https://saasfame.com/item/matrixqr" target="_blank" rel="noopener noreferrer" class="hover:opacity-90 transition-opacity">
-    <img src="https://saasfame.com/badge-light.svg" alt="MatrixQR secure offline QR generator featured on SaaS Fame" width="160" height="54" class="h-[54px] w-auto block" />
+    <img src="https://saasfame.com/badge-light.svg" alt="MatrixQR secure offline QR generator featured on SaaS Fame" width="160" height="54" class="max-h-[54px] max-w-full w-auto block object-contain" />
   </a>
   <a href="https://www.tinyshelf.co" target="_blank" rel="noopener noreferrer" class="hover:opacity-90 transition-opacity">
-    <img alt="MatrixQR privacy-first QR code generator featured on TinyShelf" src="badge/tinyshelf-badge-light-amber-1cdea1ce.svg" height="54" class="h-[54px] w-auto block" />
+    <img alt="MatrixQR privacy-first QR code generator featured on TinyShelf" src="badge/tinyshelf-badge-light-amber-1cdea1ce.svg" height="54" class="max-h-[54px] max-w-full w-auto block object-contain" />
   </a>
   <a href="https://fazier.com/launches/www.matrixqr.cc" target="_blank" rel="noopener noreferrer" class="hover:opacity-90 transition-opacity">
-    <img alt="MatrixQR privacy-first QR code generator featured on Fazier" src="badge/launch_badges.svg" height="54" class="h-[54px] w-auto block" />
+    <img alt="MatrixQR privacy-first QR code generator featured on Fazier" src="badge/launch_badges.svg" height="54" class="max-h-[54px] max-w-full w-auto block object-contain" />
   </a>
   <a href="https://dokeyai.com/" target="_blank" rel="nofollow noopener" title="MatrixQR is listed in the DokeyAI AI tools directory" class="hover:opacity-90 transition-opacity text-sm text-gray-300">
     Listed on DokeyAI
